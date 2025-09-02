@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VitalFlow - Transform Your Health Journey</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #0a0a0b;
+        color: white;
+        overflow-x: hidden;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+      }
+
+      .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: radial-gradient(
+            circle at 20% 50%,
+            rgba(120, 255, 214, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(255, 120, 200, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 40% 80%,
+            rgba(120, 120, 255, 0.1) 0%,
+            transparent 50%
+          );
+        animation: float 20s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        33% {
+          transform: translateY(-20px) rotate(1deg);
+        }
+        66% {
+          transform: translateY(10px) rotate(-1deg);
+        }
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      /* Header */
+      header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(10, 10, 11, 0.8);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        z-index: 1000;
+        transition: all 0.3s ease;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.2rem 2rem;
+        height: 80px;
+      }
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #78ffd6, #a8ff78, #78ffd6);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: gradientShift 3s ease-in-out infinite;
+      }
+
+      @keyframes gradientShift {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: #78ffd6;
+        transform: translateY(-2px);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #78ffd6, #a8ff78);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .cta-btn {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 0.8rem 2rem;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .cta-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        padding-top: 80px;
+      }
+
+      .hero-content {
+        z-index: 10;
+        max-width: 800px;
+        animation: fadeInUp 1s ease-out;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #fff, #78ffd6, #a8ff78);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: gradientShift 4s ease-in-out infinite;
+        line-height: 1.1;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 2.5rem;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.6;
+        animation: fadeInUp 1s ease-out 0.3s both;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        animation: fadeInUp 1s ease-out 0.6s both;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #78ffd6, #a8ff78);
+        color: #0a0a0b;
+        padding: 1rem 2.5rem;
+        border: none;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(120, 255, 214, 0.4);
+        filter: brightness(1.1);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: white;
+        padding: 1rem 2.5rem;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: #78ffd6;
+        transform: translateY(-3px);
+      }
+
+      /* Floating Elements */
+      .floating-element {
+        position: absolute;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          rgba(120, 255, 214, 0.2),
+          rgba(168, 255, 120, 0.2)
+        );
+        backdrop-filter: blur(10px);
+        animation: floatAround 15s ease-in-out infinite;
+      }
+
+      .floating-element:nth-child(1) {
+        width: 100px;
+        height: 100px;
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+
+      .floating-element:nth-child(2) {
+        width: 150px;
+        height: 150px;
+        top: 60%;
+        right: 15%;
+        animation-delay: 5s;
+      }
+
+      .floating-element:nth-child(3) {
+        width: 80px;
+        height: 80px;
+        top: 30%;
+        right: 30%;
+        animation-delay: 10s;
+      }
+
+      @keyframes floatAround {
+        0%,
+        100% {
+          transform: translateY(0px) translateX(0px) rotate(0deg);
+        }
+        25% {
+          transform: translateY(-20px) translateX(10px) rotate(90deg);
+        }
+        50% {
+          transform: translateY(10px) translateX(-10px) rotate(180deg);
+        }
+        75% {
+          transform: translateY(-10px) translateX(20px) rotate(270deg);
+        }
+      }
+
+      /* Features Section */
+      .features {
+        padding: 8rem 0;
+        background: rgba(255, 255, 255, 0.02);
+        backdrop-filter: blur(10px);
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #fff, #78ffd6);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .section-subtitle {
+        text-align: center;
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: 4rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2.5rem;
+        margin-top: 4rem;
+      }
+
+      .feature-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 2.5rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #78ffd6, transparent);
+        transform: translateX(-100%);
+        transition: transform 0.6s ease;
+      }
+
+      .feature-card:hover::before {
+        transform: translateX(100%);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-10px);
+        border-color: rgba(120, 255, 214, 0.3);
+        box-shadow: 0 20px 60px rgba(120, 255, 214, 0.1);
+      }
+
+      .feature-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1.5rem;
+        background: linear-gradient(135deg, #78ffd6, #a8ff78);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        transition: all 0.3s ease;
+      }
+
+      .feature-card:hover .feature-icon {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: white;
+      }
+
+      .feature-card p {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.6;
+      }
+
+      /* Stats Section */
+      .stats {
+        padding: 6rem 0;
+        background: linear-gradient(
+          135deg,
+          rgba(120, 255, 214, 0.1),
+          rgba(168, 255, 120, 0.1)
+        );
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 3rem;
+      }
+
+      .stat-item {
+        text-align: center;
+        animation: countUp 2s ease-out;
+      }
+
+      .stat-number {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #78ffd6, #a8ff78);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        font-size: 1.1rem;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+      }
+
+      /* Services Section */
+      .services {
+        padding: 8rem 0;
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 4rem;
+      }
+
+      .service-card {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.1),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 2rem;
+        transition: all 0.4s ease;
+        backdrop-filter: blur(20px);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .service-card::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(135deg, #78ffd6, #a8ff78, #667eea, #764ba2);
+        border-radius: 22px;
+        z-index: -1;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .service-card:hover::before {
+        opacity: 1;
+      }
+
+      .service-card:hover {
+        transform: translateY(-8px) scale(1.02);
+      }
+
+      .service-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+
+      .service-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #78ffd6, #a8ff78);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-right: 1rem;
+        color: #0a0a0b;
+      }
+
+      .service-card h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+
+      .service-card p {
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+      }
+
+      .service-features {
+        list-style: none;
+      }
+
+      .service-features li {
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 0.5rem;
+        position: relative;
+        padding-left: 1.5rem;
+      }
+
+      .service-features li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: #78ffd6;
+        font-weight: bold;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        padding: 8rem 0;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.1),
+          rgba(118, 75, 162, 0.1)
+        );
+        position: relative;
+      }
+
+      .cta-content {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .cta-section h2 {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, #fff, #78ffd6);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .cta-section p {
+        font-size: 1.3rem;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 3rem;
+        line-height: 1.6;
+      }
+
+      .pulse-animation {
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(120, 255, 214, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 0 20px rgba(120, 255, 214, 0);
+        }
+      }
+
+      /* Footer */
+      footer {
+        background: rgba(0, 0, 0, 0.8);
+        padding: 3rem 0 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h4 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #78ffd6;
+      }
+
+      .footer-section p,
+      .footer-section a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        line-height: 1.8;
+        transition: color 0.3s ease;
+      }
+
+      .footer-section a:hover {
+        color: #78ffd6;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* Scroll indicator */
+      .scroll-indicator {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.1);
+        z-index: 1001;
+      }
+
+      .scroll-progress {
+        height: 100%;
+        background: linear-gradient(90deg, #78ffd6, #a8ff78);
+        width: 0%;
+        transition: width 0.1s ease;
+      }
+
+      /* Mobile Responsiveness */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* Intersection Observer Animations */
+      .reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Glass morphism effects */
+      .glass {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #78ffd6, #a8ff78);
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="gradient-bg"></div>
+    <div class="animated-bg"></div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+
+    <header>
+      <nav class="container">
+        <div class="logo">VitalFlow</div>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#" class="cta-btn">Get Started</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="floating-element"></div>
+      <div class="floating-element"></div>
+      <div class="floating-element"></div>
+
+      <div class="hero-content">
+        <h1>Transform Your Health Journey</h1>
+        <p>
+          Unlock your potential with personalized fitness, nutrition, and
+          healthcare solutions powered by cutting-edge technology and expert
+          guidance.
+        </p>
+        <div class="hero-buttons">
+          <a href="#" class="btn-primary pulse-animation">Start Your Journey</a>
+          <a href="#" class="btn-secondary">Watch Demo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats reveal" id="stats">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-number">50K+</span>
+            <span class="stat-label">Active Members</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">95%</span>
+            <span class="stat-label">Success Rate</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Support Available</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">1M+</span>
+            <span class="stat-label">Workouts Completed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features reveal" id="features">
+      <div class="container">
+        <h2 class="section-title">Why Choose VitalFlow?</h2>
+        <p class="section-subtitle">
+          Experience the future of health and wellness with our comprehensive
+          platform designed for your success.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🏋️</div>
+            <h3>Smart Fitness Plans</h3>
+            <p>
+              AI-powered workout routines that adapt to your progress,
+              preferences, and goals. Get personalized training that evolves
+              with you.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🥗</div>
+            <h3>Nutrition Guidance</h3>
+            <p>
+              Custom meal plans and nutrition coaching tailored to your dietary
+              needs, lifestyle, and health objectives.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Health Analytics</h3>
+            <p>
+              Comprehensive health tracking with detailed insights, progress
+              monitoring, and predictive health analytics.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🧘</div>
+            <h3>Wellness Coaching</h3>
+            <p>
+              Mental health support, stress management, and mindfulness
+              practices integrated into your daily routine.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">👥</div>
+            <h3>Community Support</h3>
+            <p>
+              Connect with like-minded individuals, share your journey, and get
+              motivated by our thriving community.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Expert Consultations</h3>
+            <p>
+              Access to certified trainers, nutritionists, and healthcare
+              professionals whenever you need guidance.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services reveal" id="services">
+      <div class="container">
+        <h2 class="section-title">Our Services</h2>
+        <p class="section-subtitle">
+          Comprehensive health solutions tailored to your unique needs and
+          lifestyle.
+        </p>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-header">
+              <div class="service-icon">💪</div>
+              <h3>Personal Training</h3>
+            </div>
+            <p>
+              One-on-one virtual and in-person training sessions with certified
+              fitness professionals.
+            </p>
+            <ul class="service-features">
+              <li>Customized workout plans</li>
+              <li>Real-time form correction</li>
+              <li>Progress tracking & analytics</li>
+              <li>Flexible scheduling</li>
+            </ul>
+          </div>
+          <div class="service-card">
+            <div class="service-header">
+              <div class="service-icon">🍎</div>
+              <h3>Nutrition Coaching</h3>
+            </div>
+            <p>
+              Personalized nutrition plans and ongoing support from registered
+              dietitians.
+            </p>
+            <ul class="service-features">
+              <li>Custom meal planning</li>
+              <li>Macro & calorie tracking</li>
+              <li>Recipe recommendations</li>
+              <li>Supplement guidance</li>
+            </ul>
+          </div>
+          <div class="service-card">
+            <div class="service-header">
+              <div class="service-icon">🏥</div>
+              <h3>Health Monitoring</h3>
+            </div>
+            <p>
+              Comprehensive health tracking with wearable integration and
+              professional oversight.
+            </p>
+            <ul class="service-features">
+              <li>Vital signs monitoring</li>
+              <li>Health risk assessment</li>
+              <li>Preventive care alerts</li>
+              <li>Doctor consultations</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section reveal">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Ready to Transform Your Life?</h2>
+          <p>
+            Join thousands of others who have already started their journey to
+            optimal health and wellness. Your transformation begins today.
+          </p>
+          <a href="#" class="btn-primary pulse-animation">Start Free Trial</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>VitalFlow</h4>
+            <p>
+              Empowering your health journey with innovative technology and
+              expert guidance. Transform your life, one step at a time.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>Services</h4>
+            <p><a href="#">Personal Training</a></p>
+            <p><a href="#">Nutrition Coaching</a></p>
+            <p><a href="#">Health Monitoring</a></p>
+            <p><a href="#">Wellness Programs</a></p>
+          </div>
+          <div class="footer-section">
+            <h4>Support</h4>
+            <p><a href="#">Help Center</a></p>
+            <p><a href="#">Contact Us</a></p>
+            <p><a href="#">Community</a></p>
+            <p><a href="#">Resources</a></p>
+          </div>
+          <div class="footer-section">
+            <h4>Connect</h4>
+            <p><a href="#">Privacy Policy</a></p>
+            <p><a href="#">Terms of Service</a></p>
+            <p><a href="#">Careers</a></p>
+            <p><a href="#">Blog</a></p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>
+            &copy; 2025 VitalFlow. All rights reserved. Your health, our
+            priority.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script
+      type="module"
+      src="https://agent.d-id.com/v2/index.js"
+      data-mode="fabio"
+      data-client-key="YXV0aDB8NjZkMWRjOGE3ZGM3MzBhZTllYTYzY2E5OkVaMVNrZURKMnV6dFFvSHFwNk9vYg=="
+      data-agent-id="v2_agt_nMG4ykB6"
+      data-name="did-agent"
+      data-monitor="true"
+      data-orientation="horizontal"
+      data-position="right"
+    ></script>
+    <script>
+      // Scroll progress indicator
+      function updateScrollProgress() {
+        const scrolled =
+          (window.scrollY /
+            (document.documentElement.scrollHeight - window.innerHeight)) *
+          100;
+        document.getElementById("scrollProgress").style.width = scrolled + "%";
+      }
+
+      window.addEventListener("scroll", updateScrollProgress);
+
+      // Intersection Observer for reveal animations
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          }
+        });
+      }, observerOptions);
+
+      // Observe all reveal elements
+      document.querySelectorAll(".reveal").forEach((el) => {
+        observer.observe(el);
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Header background on scroll
+      let lastScrollY = 0;
+      const header = document.querySelector("header");
+
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+
+        if (scrollY > 100) {
+          header.style.background = "rgba(10, 10, 11, 0.95)";
+          header.style.borderBottom = "1px solid rgba(120, 255, 214, 0.2)";
+        } else {
+          header.style.background = "rgba(10, 10, 11, 0.8)";
+          header.style.borderBottom = "1px solid rgba(255, 255, 255, 0.1)";
+        }
+
+        // Hide/show header on scroll
+        if (scrollY > lastScrollY && scrollY > 200) {
+          header.style.transform = "translateY(-100%)";
+        } else {
+          header.style.transform = "translateY(0)";
+        }
+        lastScrollY = scrollY;
+      });
+
+      // Animated counter for stats
+      function animateValue(element, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+          if (!startTimestamp) startTimestamp = timestamp;
+          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+          const current = Math.floor(progress * (end - start) + start);
+
+          if (element.dataset.suffix) {
+            element.innerHTML = current + element.dataset.suffix;
+          } else {
+            element.innerHTML = current.toLocaleString();
+          }
+
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          }
+        };
+        window.requestAnimationFrame(step);
+      }
+
+      // Trigger counter animation when stats section is visible
+      const statsObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const statNumbers = entry.target.querySelectorAll(".stat-number");
+              statNumbers.forEach((stat) => {
+                const finalValue = stat.textContent;
+                let numericValue = parseInt(finalValue.replace(/[^0-9]/g, ""));
+                let suffix = finalValue.replace(/[0-9]/g, "");
+
+                stat.dataset.suffix = suffix;
+                animateValue(stat, 0, numericValue, 2000);
+              });
+              statsObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      const statsSection = document.getElementById("stats");
+      if (statsSection) {
+        statsObserver.observe(statsSection);
+      }
+
+      // Parallax effect for floating elements
+      window.addEventListener("scroll", () => {
+        const scrolled = window.pageYOffset;
+        const rate = scrolled * -0.5;
+
+        document
+          .querySelectorAll(".floating-element")
+          .forEach((element, index) => {
+            const speed = (index + 1) * 0.3;
+            element.style.transform = `translateY(${rate * speed}px) rotate(${
+              scrolled * 0.1
+            }deg)`;
+          });
+      });
+
+      // Add interactive hover effects to feature cards
+      document
+        .querySelectorAll(".feature-card, .service-card")
+        .forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.transform = "translateY(-10px) scale(1.02)";
+          });
+
+          card.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0) scale(1)";
+          });
+        });
+
+      // Smooth reveal animation timing
+      setTimeout(() => {
+        document.querySelectorAll(".reveal").forEach((el, index) => {
+          setTimeout(() => {
+            el.style.transitionDelay = `${index * 0.1}s`;
+          }, index * 50);
+        });
+      }, 100);
+
+      // Dynamic gradient animation
+      let gradientAngle = 0;
+      setInterval(() => {
+        gradientAngle += 1;
+        document.querySelector(
+          ".gradient-bg"
+        ).style.background = `linear-gradient(${gradientAngle}deg, #667eea 0%, #764ba2 50%, #667eea 100%)`;
+      }, 100);
+
+      // Button click animations
+      document
+        .querySelectorAll(".btn-primary, .btn-secondary, .cta-btn")
+        .forEach((btn) => {
+          btn.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            // Create ripple effect
+            const ripple = document.createElement("span");
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+
+            ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255, 255, 255, 0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                `;
+
+            this.style.position = "relative";
+            this.style.overflow = "hidden";
+            this.appendChild(ripple);
+
+            setTimeout(() => ripple.remove(), 600);
+          });
+        });
+
+      // Add ripple animation keyframes
+      const style = document.createElement("style");
+      style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
